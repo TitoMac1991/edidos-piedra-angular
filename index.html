@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Pedidos | Piedra Angular ILR</title>
+    <meta name="description" content="Aplicativo de control de pedidos y pagos para el grupo Piedra Angular ILR. Gestiona menús, pagos y saldos en tiempo real.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Favicon emoji -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay active">
+        <div class="loading-spinner">
+            <i class="fa-solid fa-utensils fa-spin"></i>
+            <p>Conectando con Google Sheets...</p>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+                <div>
+                    <h1>Piedra Angular ILR</h1>
+                    <p class="subtitle">Control de Pedidos y Pagos · En vivo desde Google Sheets</p>
+                </div>
+            </div>
+            <div class="actions">
+                <button id="refresh-data" class="btn-refresh">
+                    <i class="fa-solid fa-arrows-rotate"></i> Actualizar
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Section -->
+        <section class="stats-grid">
+            <div class="stat-card accent-blue">
+                <div class="stat-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+                <div class="stat-info">
+                    <h3>Total a Recaudar</h3>
+                    <p id="stat-total-esperado">$0.00</p>
+                </div>
+            </div>
+            <div class="stat-card accent-green">
+                <div class="stat-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                <div class="stat-info">
+                    <h3>Total Recaudado</h3>
+                    <p id="stat-recaudado">$0.00</p>
+                </div>
+            </div>
+            <div class="stat-card accent-red">
+                <div class="stat-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                <div class="stat-info">
+                    <h3>Saldo Pendiente</h3>
+                    <p id="stat-pendiente">$0.00</p>
+                </div>
+            </div>
+            <div class="stat-card accent-purple">
+                <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                <div class="stat-info">
+                    <h3>Personas Pagadas</h3>
+                    <p id="stat-personas-pagadas">0 / 0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Summary Section -->
+        <section class="menu-summary">
+            <h2><i class="fa-solid fa-chart-pie"></i> Resumen de Menú</h2>
+            <div class="menu-grid" id="menu-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Main Content (Table) -->
+        <section class="table-section">
+            <div class="table-header">
+                <h2><i class="fa-solid fa-list-check"></i> Listado de Personas</h2>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="pending">🔴 Deudores</button>
+                    <button class="filter-btn" data-filter="paid">🟢 Pagados</button>
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table id="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Pedido</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Dynamically populated -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>🔗 Conectado en tiempo real con <a href="https://docs.google.com/spreadsheets/d/16YTkb7-DPYHB6ZNmt-shtj-Emm1nFttx02SGb9Y_q0I/edit" target="_blank">Google Sheets</a></p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
